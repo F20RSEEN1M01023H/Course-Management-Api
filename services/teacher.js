@@ -2,14 +2,13 @@ import Teacher from '../models/teacher.js';
 
 const teacherService = {
   getAll: async () => {
-    return await Teacher.find();
+    return await Teacher.find().select('-__v');
   },
   getById: async (id) => {
-    return await Teacher.findById(id);
+    return await Teacher.findById(id).select('-__v');
   },
   create: async (data) => {
-    return await Teacher.create(data);
-    console.log('Route is working ?');
+    return await Teacher.create(data).select('-__v');
   },
   update: async (id, data) => {
     return await Teacher.findByIdAndUpdate(
@@ -19,10 +18,10 @@ const teacherService = {
       //   new: true,
       //   runValidators: true,
       // }
-    );
+    ).select('-__v');
   },
   delete: async (id) => {
-    return await Teacher.findByIdAndDelete(id);
+    return await Teacher.findByIdAndDelete(id).select('-__v');
   },
 };
 
